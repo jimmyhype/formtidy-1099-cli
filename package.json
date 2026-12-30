@@ -33,7 +33,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jimmyhype/formtidy-1099-cli.git"
+    "url": "git+https://github.com/jimmyhype/formtidy-1099-cli.git"
   },
   "homepage": "https://formtidy1099.com/",
   "bugs": {
