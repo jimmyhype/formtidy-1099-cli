@@ -1,6 +1,6 @@
 {
   "name": "formtidy-1099",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "100% offline, zero-upload 2026 IRS 1099-NEC & 1099-MISC IRIS CSV validator, auto-fixer, OBBBA $2,000 threshold flagger, and 250-row / 100-form batch splitter.",
   "type": "module",
   "bin": {
@@ -35,7 +35,7 @@
     "type": "git",
     "url": "https://github.com/jimmyhype/formtidy-1099-cli.git"
   },
-  "homepage": "https://formtidy-1099.hype-support.workers.dev/",
+  "homepage": "https://formtidy1099.com/",
   "bugs": {
     "url": "https://github.com/jimmyhype/formtidy-1099-cli/issues"
   },

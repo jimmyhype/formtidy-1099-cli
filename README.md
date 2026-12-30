@@ -4,7 +4,7 @@
 
 Zero runtime dependencies. Zero network calls. Contractor SSNs and EINs never leave your machine.
 
-- **Visual Web App (also 100% browser-local)**: https://formtidy-1099.hype-support.workers.dev/
+- **Visual Web App (also 100% browser-local)**: https://formtidy1099.com/
 - **License**: MIT (Hype Support — `jimmywosupport@proton.me`)
 - **Notice**: Not tax or legal advice. Not an IRS A2A transmitter. You upload cleaned CSVs into your own free IRS IRIS Taxpayer Portal account (approved IRIS TCC required; up to 45 days processing).
 
@@ -35,4 +35,4 @@ npx formtidy-1099 fix demo.csv --out ./clean-iris --zip
 
 ## Need a Browser UI, Column Mapper & Printable CPA Summary?
 
-Visit **[formtidy-1099.hype-support.workers.dev](https://formtidy-1099.hype-support.workers.dev/)** — free unlimited audit + 5-row preview, or optional one-time Tax Season Pass ($19) / CPA Unlimited Pass ($39) with no subscription.
+Visit **[formtidy1099.com](https://formtidy1099.com/)** — free unlimited audit + 5-row preview, or optional one-time Tax Season Pass ($19) / CPA Unlimited Pass ($39) with no subscription.

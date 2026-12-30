@@ -7,9 +7,9 @@ import { execFileSync } from 'node:child_process';
 
 const BIN = path.resolve('bin/formtidy-1099.mjs');
 
-test('prints version 0.1.0', () => {
+test('prints version 0.1.1', () => {
   const out = execFileSync(process.execPath, [BIN, '--version'], { encoding: 'utf8' }).trim();
-  assert.equal(out, '0.1.0');
+  assert.equal(out, '0.1.1');
 });
 
 test('sample + validate + fix roundtrip offline', () => {

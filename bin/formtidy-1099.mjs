@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * FormTidy 1099 — 100% Offline, Zero-Upload IRS IRIS 1099-NEC / 1099-MISC CSV CLI
- * Hosted browser UI & batch ZIP splitter: https://formtidy-1099.hype-support.workers.dev/
+ * Hosted browser UI & batch ZIP splitter: https://formtidy1099.com/
  * License: MIT | Copyright (c) 2026 Hype Support <jimmywosupport@proton.me>
  *
  * Notice: Not tax or legal advice. Not an IRS A2A transmitter.
@@ -17,8 +17,8 @@ import {
   validateAndFixDataset,
 } from '../lib/core.mjs';
 
-const VERSION = '0.1.0';
-const WEB_URL = 'https://formtidy-1099.hype-support.workers.dev/';
+const VERSION = '0.1.1';
+const WEB_URL = 'https://formtidy1099.com/';
 
 function printHelp() {
   console.log(`
