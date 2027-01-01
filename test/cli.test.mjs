@@ -7,9 +7,9 @@ import { execFileSync } from 'node:child_process';
 
 const BIN = path.resolve('bin/formtidy-1099.mjs');
 
-test('prints version 0.1.1', () => {
+test('prints version 0.1.2', () => {
   const out = execFileSync(process.execPath, [BIN, '--version'], { encoding: 'utf8' }).trim();
-  assert.equal(out, '0.1.1');
+  assert.equal(out, '0.1.2');
 });
 
 test('sample + validate + fix roundtrip offline', () => {
@@ -47,6 +47,20 @@ test('sample + validate + fix roundtrip offline', () => {
   assert.equal(zipBuf[1], 0x4b); // 'K'
   assert.equal(zipBuf[2], 0x03);
   assert.equal(zipBuf[3], 0x04);
+
+  // PII-safe --summary mode outputs summary without leaking 9-digit TINs
+  let sumExit = 0;
+  let sumOut = '';
+  try {
+    sumOut = execFileSync(process.execPath, [BIN, 'validate', sampleCsv, '--summary'], { encoding: 'utf8' });
+  } catch (err) {
+    sumExit = err.status ?? 1;
+    sumOut = err.stdout ?? '';
+  }
+  assert.equal(sumExit, 1);
+  assert.ok(sumOut.includes('PII-Safe Pre-Flight Audit Summary'));
+  assert.ok(sumOut.includes('https://formtidy1099.com/'));
+  assert.ok(!/\b\d{9}\b/.test(sumOut), 'summary must not leak raw 9-digit TINs');
 
   fs.rmSync(tmp, { recursive: true, force: true });
 });

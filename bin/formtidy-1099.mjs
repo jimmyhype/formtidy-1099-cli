@@ -17,7 +17,7 @@ import {
   validateAndFixDataset,
 } from '../lib/core.mjs';
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 const WEB_URL = 'https://formtidy1099.com/';
 
 function printHelp() {
@@ -44,6 +44,7 @@ OPTIONS:
   --payer-name <name>             Fallback payer name if absent in CSV
   --out <path>                    Output directory (for fix) or file path (for sample)
   --json                          Print machine-readable JSON audit report
+  --summary                       Print PII-safe plain-text summary (no TINs/SSNs) for Slack/email/CPA
   --zip                           Also write formtidy-iris-batches.zip inside --out
 
 2026 RULES BUILT IN:
@@ -65,6 +66,7 @@ function parseArgs(argv) {
     if (a === '--help' || a === '-h') flags.help = true;
     else if (a === '--version' || a === '-v') flags.version = true;
     else if (a === '--json') flags.json = true;
+    else if (a === '--summary') flags.summary = true;
     else if (a === '--zip') flags.zip = true;
     else if (a.startsWith('--')) {
       const key = a.slice(2);
@@ -134,7 +136,25 @@ function run() {
   });
 
   if (cmd === 'validate') {
-    if (flags.json) {
+    if (flags.summary) {
+      const s = result.summary;
+      console.log([
+        `FormTidy 1099 v${VERSION} — PII-Safe Pre-Flight Audit Summary`,
+        `File: ${path.basename(absInput)} (zero SSNs/TINs included in this summary)`,
+        `- Total rows: ${s.totalRows}`,
+        `- 2026 Must-File: ${s.mustFileRows} ($${s.totalReportableDollars.toFixed(2)} reportable, $${s.totalBackupWithholdingDollars.toFixed(2)} backup WH)`,
+        `- $600-$1,999 State-Check rows: ${s.below2026ThresholdStateCheckRows}`,
+        `- Blocking errors: ${s.errorCount} (${s.scientificNotationCount} Excel sci-notation TIN(s))`,
+        `- Auto-fixes ready: ${s.autoFixCount} (${s.zipLeadingZeroFixedCount} ZIP leading zeros, ${s.moneyCleanedCount} money cells)`,
+        `- Duplicate TIN groups: ${s.duplicateGroupCount} (${s.splitInvoiceThresholdCrossCount} cross $2k when summed)`,
+        `- W-9 Chase list: ${s.w9ChaseCount} vendor(s)`,
+        `- IRIS Upload Plan: ${s.estimatedUpload250Files} CSV(s) (<=250 rows) / ${s.estimatedTransmittal100Batches} batch(es) (<=100 forms)`,
+        '',
+        `Browser UI (Ctrl+V Excel/Sheets paste, column mapper, W-9 email drafts): ${WEB_URL}`,
+        'Optional batch ZIP pass: $19 one-time (<=1,000 rows) or $39 unlimited (vs $99-$249/yr suites).',
+        'Disclosure: Not tax/legal advice. Not an IRS A2A transmitter.',
+      ].join('\n'));
+    } else if (flags.json) {
       console.log(JSON.stringify({
         version: VERSION,
         file: absInput,
@@ -171,7 +191,7 @@ function run() {
         }
       }
       console.log(`\nStatus: ${s.readyForIris ? 'READY FOR IRIS CSV EXPORT' : 'ACTION REQUIRED — resolve blocking errors before IRIS upload'}`);
-      console.log(`Visual UI + Printable CPA Summary: ${WEB_URL}`);
+      console.log(`Visual UI + Printable CPA Summary ($19/$39 one-time vs $99-$249/yr suites): ${WEB_URL}`);
     }
     if (result.summary.errorCount > 0 || result.summary.blockedTinRows > 0) {
       process.exitCode = 1;
